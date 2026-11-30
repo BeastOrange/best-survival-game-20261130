@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
 /**
@@ -30,7 +31,7 @@ function copyDirectoryDeterministic(srcDir: string, destDir: string): void {
  * Main entrypoint for make.fun submission builder.
  */
 function main(): void {
-  const rootDir = process.cwd();
+  const rootDir = fileURLToPath(new URL('.', import.meta.url));
   const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
 
   // Prepare clean output directory structure
